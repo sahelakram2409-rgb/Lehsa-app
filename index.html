@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Lehsa: AI Mental Wellness Companion</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="description" content="AI-powered mental wellness companion for stress relief and emotional support">
+    <meta name="theme-color" content="#f97316">
+    <meta name="msapplication-TileColor" content="#f97316">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Lehsa">
+    <meta name="application-name" content="Lehsa">
+    <meta name="mobile-web-app-capable" content="yes">
+    
+    <!-- Icons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/icon-192.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/icon-192.png">
+    <link rel="apple-touch-icon" href="/icon-192.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="/icon-192.png">
+    <link rel="apple-touch-icon" sizes="512x512" href="/icon-512.png">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,600;0,6..12,700;0,6..12,800;0,6..12,900;1,6..12,300;1,6..12,400;1,6..12,600;1,6..12,700;1,6..12,800;1,6..12,900&display=swap" rel="stylesheet">
+    
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Nunito Sans', 'sans-serif'],
+            },
+            animation: {
+                'soft-glow': 'soft-glow 8s ease-in-out infinite',
+                'slow-drift': 'slow-drift linear infinite',
+                'firefly-glow': 'firefly-glow 4s ease-in-out infinite alternate',
+                'shooting-star': 'shooting-star linear infinite',
+                'fade-in-up': 'fade-in-up 0.5s var(--ease-out) forwards',
+                'modal-in': 'modal-in 0.3s var(--ease-out) forwards',
+                'pulse-aura': 'pulse-aura 3s ease-in-out infinite',
+                'aurora': 'aurora 20s ease-in-out infinite alternate',
+                'mesh-gradient': 'mesh-gradient 15s ease-in-out infinite alternate',
+                'pulsing-glow': 'pulsing-glow 2.5s ease-in-out infinite',
+                'pulsing-star': 'pulsing-star 1.5s ease-in-out infinite',
+                'ocean-shift': 'ocean-shift 25s ease-in-out infinite alternate',
+                'cosmic-drift': 'cosmic-drift 40s ease-in-out infinite alternate',
+                'forest-mist': 'forest-mist 30s ease-in-out infinite alternate',
+                'sun-pulse': 'sun-pulse 10s ease-in-out infinite',
+                'setting-sun-pulse': 'setting-sun-pulse 12s ease-in-out infinite',
+                'bubble-rise': 'bubble-rise 25s infinite ease-in',
+                'canopy-sway': 'canopy-sway 20s ease-in-out infinite alternate',
+
+                /* REBUILT Screen Transitions for Stability */
+                'screen-in-from-right': 'screen-in-right 0.4s var(--ease-in-out) forwards',
+                'screen-out-to-left': 'screen-out-left 0.4s var(--ease-in-out) forwards',
+                'screen-in-from-left': 'screen-in-left 0.4s var(--ease-in-out) forwards',
+                'screen-out-to-right': 'screen-out-to-right 0.4s var(--ease-in-out) forwards',
+            },
+            keyframes: {
+                'soft-glow': {
+                    '0%, 100%': { opacity: '0.7', transform: 'scale(1)' },
+                    '50%': { opacity: '1', transform: 'scale(1.05)' }
+                },
+                'slow-drift': {
+                    from: { transform: 'translateY(105vh) rotate(0deg)', opacity: 0 },
+                    to: { transform: 'translateY(-5vh) rotate(360deg)', opacity: 1 }
+                },
+                'firefly-glow': {
+                    '0%, 100%': { opacity: 0.2, 'box-shadow': '0 0 5px 1px rgba(220, 230, 200, 0.3)' },
+                    '50%': { opacity: 0.8, 'box-shadow': '0 0 12px 4px rgba(220, 230, 200, 0.7)' }
+                },
+                'shooting-star': {
+                    '0%': { transform: 'translateX(50vw) translateY(-10vh) rotate(-45deg)', opacity: 0 },
+                    '50%': { opacity: 1 },
+                    '100%': { transform: 'translateX(-100vw) translateY(80vh) rotate(-45deg)', opacity: 0 }
+                },
+                'fade-in-up': {
+                    from: { opacity: 0, transform: 'translateY(15px)' },
+                    to: { opacity: 1, transform: 'translateY(0)' }
+                },
+                'modal-in': {
+                    from: { opacity: 0, transform: 'scale(0.95)' },
+                    to: { opacity: 1, transform: 'scale(1)' }
+                },
+                'pulse-aura': {
+                    '0%, 100%': { 'box-shadow': '0 0 0 0px var(--aura-color)' },
+                    '50%': { 'box-shadow': '0 0 16px 6px var(--aura-color)' }
+                },
+                'aurora': {
+                    '0%': { backgroundPosition: '0% 50%' },
+                    '50%': { backgroundPosition: '100% 50%' },
+                    '100%': { backgroundPosition: '0% 50%' }
+                },
+                'mesh-gradient': {
+                    '0%': { 'background-position': '0% 50%' },
+                    '50%': { 'background-position': '100% 50%' },
+                    '100%': { 'background-position': '0% 50%' }
+                },
+                'pulsing-glow': {
+                    '0%, 100%': { 'box-shadow': '0 0 12px 3px var(--glow-color, rgba(255,255,255,0.5))' },
+                    '50%': { 'box-shadow': '0 0 20px 8px var(--glow-color, rgba(255,255,255,0.5))' }
+                },
+                'pulsing-star': {
+                    '0%, 100%': { opacity: '0.5', transform: 'scale(0.9)' },
+                    '50%': { opacity: '1', transform: 'scale(1.1)' }
+                },
+                'ocean-shift': {
+                    '0%, 100%': { 'background-position': '50% 0%' },
+                    '50%': { 'background-position': '50% 100%' },
+                },
+                'cosmic-drift': {
+                    '0%, 100%': { 'background-position': '0% 50%' },
+                    '50%': { 'background-position': '100% 50%' },
+                },
+                'forest-mist': {
+                    '0%, 100%': { 'background-position': '0% 50%' },
+                    '50%': { 'background-position': '100% 50%' },
+                },
+                'sun-pulse': {
+                    '0%, 100%': { transform: 'scale(1)', opacity: 0.15 },
+                    '50%': { transform: 'scale(1.1)', opacity: 0.25 },
+                },
+                'setting-sun-pulse': {
+                    '0%, 100%': { transform: 'translateX(-50%) scale(1)', opacity: 0.3 },
+                    '50%': { transform: 'translateX(-50%) scale(1.1)', opacity: 0.45 },
+                },
+                'bubble-rise': {
+                    '0%': { transform: 'translateY(0)', opacity: 0 },
+                    '10%': { opacity: 0.7 },
+                    '90%': { opacity: 0.7 },
+                    '100%': { transform: 'translateY(-100vh)', opacity: 0 },
+                },
+                'canopy-sway': {
+                    from: { transform: 'translate(0, 0) rotate(0deg)' },
+                    to: { transform: 'translate(2%, 3%) rotate(1.5deg)' }
+                },
+                /* REBUILT Screen Transition Keyframes */
+                'screen-in-right': {
+                    from: { transform: 'translateX(100%)' },
+                    to: { transform: 'translateX(0)' }
+                },
+                'screen-out-left': {
+                    from: { transform: 'translateX(0)' },
+                    to: { transform: 'translateX(-100%)' }
+                },
+                'screen-in-left': {
+                    from: { transform: 'translateX(-100%)' },
+                    to: { transform: 'translateX(0)' }
+                },
+                'screen-out-right': {
+                    from: { transform: 'translateX(0)' },
+                    to: { transform: 'translateX(100%)' }
+                },
+            }
+          },
+        },
+      }
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      :root {
+        /* --- Animation Timing --- */
+        --ease-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      html, body, #root {
+        height: 100%; width: 100%; margin: 0; padding: 0;
+        overflow: hidden; position: fixed;
+        -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+        -webkit-tap-highlight-color: transparent;
+      }
+      
+      /* --- CORE THEME DEFINITIONS (REBUILT WITH ACCENT COLORS) --- */
+      .onboarding-mode { 
+        --glass-tint: rgba(255, 255, 255, 0.15);
+        --text-header: #1e293b;
+        --text-primary: #334155;
+        --text-secondary: #475569;
+        --text-on-glass: #1e293b;
+        --accent-color: #00072d;
+        --accent-color-hover: #00041a;
+        --accent-color-text: #ffffff;
+        --accent-color-rgb: 0, 7, 45;
+        --icon-inactive-color: #475569;
+        --glow-color: rgba(var(--accent-color-rgb), 0.5);
+        position: relative; overflow: hidden;
+      }
+
+      .day-mode { 
+        --glass-tint: rgba(255, 255, 255, 0.15);
+        --text-header: #1e293b;
+        --text-primary: #334155;
+        --text-secondary: #475569;
+        --text-on-glass: #1e293b;
+        --accent-color: #f97316;
+        --accent-color-hover: #fb923c;
+        --accent-color-text: #ffffff;
+        --accent-color-rgb: 249, 115, 22;
+        --icon-inactive-color: #475569;
+        --glow-color: rgba(var(--accent-color-rgb), 0.5);
+        position: relative; overflow: hidden;
+      }
+      .day-mode-bg {
+        background: linear-gradient(180deg, #a8c4e0 0%, #f5d0b9 100%); 
+        animation: mesh-gradient 20s ease-in-out infinite alternate;
+        background-size: 200% 200%;
+      }
+      .day-mode::after {
+        content: ''; position: absolute; top: 10%; right: 10%;
+        width: 200px; height: 200px;
+        background: radial-gradient(circle, rgba(255, 255, 220, 0.8) 0%, rgba(255, 255, 220, 0) 70%);
+        border-radius: 50%;
+        animation: sun-pulse 10s ease-in-out infinite;
+        pointer-events: none;
+      }
+
+      .forest-mode { 
+        --glass-tint: rgba(144, 238, 144, 0.08);
+        --text-header: #f0fdf4;
+        --text-primary: #ffffff;
+        --text-secondary: rgba(255, 255, 255, 0.8);
+        --text-on-glass: #ffffff;
+        --accent-color: #22c55e;
+        --accent-color-hover: #4ade80;
+        --accent-color-text: #ffffff;
+        --accent-color-rgb: 34, 197, 94;
+        --icon-inactive-color: rgba(255, 255, 255, 0.6);
+        --glow-color: rgba(var(--accent-color-rgb), 0.5);
+        position: relative; 
+        overflow: hidden;
+      }
+      .forest-mode-bg {
+        background: linear-gradient(180deg, #2a4b3a 0%, #182c20 100%); 
+        animation: forest-mist 30s ease-in-out infinite alternate;
+        background-size: 150% 150%;
+      }
+
+      .sunset-mode {
+        --glass-tint: rgba(217, 26, 109, 0.08); /* Pink tint */
+        --text-header: #fff7ed;
+        --text-primary: #ffffff;
+        --text-secondary: rgba(255, 255, 255, 0.8);
+        --text-on-glass: #ffffff;
+        --accent-color: #d91a6d;
+        --accent-color-hover: #e03f80;
+        --accent-color-text: #ffffff;
+        --accent-color-rgb: 217, 26, 109;
+        --icon-inactive-color: rgba(255, 255, 255, 0.6);
+        --glow-color: rgba(var(--accent-color-rgb), 0.5);
+        position: relative; 
+        overflow: hidden;
+      }
+      .sunset-mode::after {
+        content: '';
+        position: absolute;
+        bottom: 5%;
+        left: 50%;
+        width: 400px;
+        height: 400px;
+        background: radial-gradient(circle, rgba(252, 211, 77, 0.4) 0%, rgba(251, 146, 60, 0.2) 50%, transparent 70%);
+        border-radius: 50%;
+        animation: setting-sun-pulse 12s ease-in-out infinite;
+        pointer-events: none;
+        z-index: 0;
+      }
+      .sunset-mode-bg {
+        background: linear-gradient(180deg, #4a0e2a 0%, #c32361 65%, #f89b4f 85%, #fbbf24 100%);
+        animation: mesh-gradient 15s ease-in-out infinite alternate;
+        background-size: 150% 150%;
+      }
+
+      .night-mode { 
+        --glass-tint: rgba(173, 216, 230, 0.08);
+        --text-header: #f1f5f9;
+        --text-primary: #ffffff;
+        --text-secondary: rgba(255, 255, 255, 0.8);
+        --text-on-glass: #ffffff;
+        --accent-color: #60a5fa;
+        --accent-color-hover: #93c5fd;
+        --accent-color-text: #ffffff;
+        --accent-color-rgb: 96, 165, 250;
+        --icon-inactive-color: rgba(255, 255, 255, 0.6);
+        --glow-color: rgba(var(--accent-color-rgb), 0.5);
+      }
+      .night-mode-bg {
+        background: linear-gradient(180deg, #0f0c29 0%, #232044 100%);
+      }
+
+      .cosmic-mode { 
+        --glass-tint: rgba(191, 178, 238, 0.08);
+        --text-header: #e0e7ff;
+        --text-primary: #ffffff;
+        --text-secondary: rgba(255, 255, 255, 0.8);
+        --text-on-glass: #ffffff;
+        --accent-color: #818cf8;
+        --accent-color-hover: #a5b4fc;
+        --accent-color-text: #ffffff;
+        --accent-color-rgb: 129, 140, 248;
+        --icon-inactive-color: rgba(255, 255, 255, 0.6);
+        --glow-color: rgba(var(--accent-color-rgb), 0.5);
+      }
+      .cosmic-mode-bg {
+        background: linear-gradient(180deg, #1d1a3d 0%, #000000 100%); 
+        animation: cosmic-drift 40s ease-in-out infinite alternate;
+        background-size: 150% 150%;
+      }
+
+      .ocean-mode { 
+        --glass-tint: rgba(135, 206, 250, 0.08);
+        --text-header: #ecfeff;
+        --text-primary: #ffffff;
+        --text-secondary: rgba(255, 255, 255, 0.8);
+        --text-on-glass: #ffffff;
+        --accent-color: #22d3ee;
+        --accent-color-hover: #67e8f9;
+        --accent-color-text: #ffffff;
+        --accent-color-rgb: 34, 211, 238;
+        --icon-inactive-color: rgba(255, 255, 255, 0.6);
+        --glow-color: rgba(var(--accent-color-rgb), 0.5);
+        position: relative; overflow: hidden;
+      }
+      .ocean-mode-bg {
+        background: linear-gradient(180deg, #1f4263 0%, #2a3a4a 100%); 
+        animation: ocean-shift 25s ease-in-out infinite alternate;
+        background-size: 100% 200%;
+      }
+      .ocean-mode::before, .ocean-mode::after {
+        content: ''; position: absolute; bottom: -50px;
+        width: 25px; height: 25px;
+        background-color: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        animation: bubble-rise 25s infinite ease-in;
+        pointer-events: none;
+      }
+      .ocean-mode::before { left: 15%; animation-duration: 20s; animation-delay: 0s; }
+      .ocean-mode::after { left: 75%; animation-duration: 15s; animation-delay: 8s; width: 15px; height: 15px; }
+
+      .starlight-mode { 
+        --glass-tint: rgba(216, 191, 216, 0.08);
+        --text-header: #f3e8ff;
+        --text-primary: #ffffff;
+        --text-secondary: rgba(255, 255, 255, 0.8);
+        --text-on-glass: #ffffff;
+        --accent-color: #c084fc;
+        --accent-color-hover: #d8b4fe;
+        --accent-color-text: #ffffff;
+        --accent-color-rgb: 192, 132, 252;
+        --icon-inactive-color: rgba(255, 255, 255, 0.6);
+        --glow-color: rgba(var(--accent-color-rgb), 0.5);
+      }
+      .starlight-mode-bg {
+        background: linear-gradient(225deg, #0e1c2e, #5c82a3, #302b63, #202d40);
+        animation: aurora 20s ease-in-out infinite alternate;
+        background-size: 400% 400%;
+      }
+      
+      .sunrise-mode {
+        --glass-tint: rgba(255, 230, 240, 0.1);
+        --text-header: #4a2c5a;
+        --text-primary: #5c3b6d;
+        --text-secondary: #7e5e8e;
+        --text-on-glass: #4a2c5a;
+        --accent-color: #e11d48;
+        --accent-color-hover: #f43f5e;
+        --accent-color-text: #ffffff;
+        --accent-color-rgb: 225, 29, 72;
+        --icon-inactive-color: #7e5e8e;
+        --glow-color: rgba(var(--accent-color-rgb), 0.5);
+        position: relative; overflow: hidden;
+      }
+      .sunrise-mode-bg {
+        background: linear-gradient(180deg, #fbc2eb 0%, #a6c1ee 100%);
+        animation: mesh-gradient 20s ease-in-out infinite alternate;
+        background-size: 200% 200%;
+      }
+
+      /* --- Global Component Styles --- */
+      .glassmorphism {
+        background-color: var(--glass-tint);
+        backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: background-color 0.8s var(--ease-in-out), border-color 0.8s var(--ease-in-out);
+      }
+      
+      .custom-slider {
+        -webkit-appearance: none; width: 100%; height: 6px; background: rgba(0, 0, 0, 0.25);
+        border-radius: 3px; outline: none; transition: background 0.2s;
+      }
+      .custom-slider::-webkit-slider-thumb {
+        -webkit-appearance: none; appearance: none; width: 22px; height: 22px;
+        background: white; border-radius: 50%; cursor: pointer;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.2); transition: transform 0.2s ease-in-out;
+      }
+      .custom-slider:active::-webkit-slider-thumb { transform: scale(1.15); }
+
+      /* --- Tour --- */
+      .tour-overlay {
+        position: fixed; inset: 0; background-color: rgba(0, 0, 0, 0.7); z-index: 100;
+        transition: opacity 0.3s ease-in-out; backdrop-filter: blur(4px);
+      }
+      .tour-card {
+        position: absolute; bottom: calc(9rem + env(safe-area-inset-bottom, 0rem)); left: 50%; transform: translateX(-50%);
+        width: 90%; max-width: 320px;
+        transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+      }
+      .tour-firefly {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background-color: rgba(220, 230, 200, 0.9);
+        box-shadow: 0 0 15px 5px rgba(220, 230, 200, 0.7);
+        transform: translate(-50%, -50%);
+        transition: top 1.2s var(--ease-in-out), left 1.2s var(--ease-in-out), opacity 0.5s var(--ease-in-out);
+        z-index: 101;
+        pointer-events: none;
+      }
+      
+      /* --- Music --- */
+      .video-bg { position: absolute; top: 50%; left: 50%; width: auto; height: auto; min-width: 100%; min-height: 100%; transform: translate(-50%, -50%); z-index: 0; }
+      .video-overlay { position: absolute; inset: 0; z-index: 1; }
+
+    </style>
+
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.25.0",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0"
+  }
+}
+</script>
+  <script type="module" crossorigin src="/assets/index-ChR65o9z.js"></script>
+  
+  <!-- Service Worker Registration -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/service-worker.js')
+          .then((registration) => {
+            console.log('Lehsa: SW registered: ', registration);
+          })
+          .catch((registrationError) => {
+            console.log('Lehsa: SW registration failed: ', registrationError);
+          });
+      });
+    }
+  </script>
+</head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
